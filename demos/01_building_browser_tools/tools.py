@@ -2,11 +2,10 @@
 
 import itertools
 import json
-import time
 
 from browser import cdp
 from output import tagged
-from utils import highlight, remove_highlight
+from utils import remove_highlight
 
 ACTIONABLE = {"link", "button", "textbox", "searchbox", "combobox"}
 refs = {}  # ref -> backendDOMNodeId, for the latest snapshot only
@@ -46,9 +45,6 @@ def snapshot():
 def click(ref):
     node_id = refs[ref]
     cdp("DOM.scrollIntoViewIfNeeded", backendNodeId=node_id)
-    highlight(node_id, "Claude: click")
-    time.sleep(1)
-    remove_highlight()
     quads = cdp("DOM.getContentQuads", backendNodeId=node_id)["quads"]  # the element's corners on screen
     if not quads:
         return f"error: {ref} has no area on screen, so it cannot be clicked. Take a new snapshot."
@@ -62,9 +58,6 @@ def click(ref):
 # 3. type: focus the field, select any old text, and insert the new text in its place
 def type_text(ref, text):
     cdp("DOM.focus", backendNodeId=refs[ref])
-    highlight(refs[ref], f'Claude: type "{text}"')
-    time.sleep(1)
-    remove_highlight()
     cdp("Runtime.evaluate", expression="document.activeElement.select()")
     cdp("Input.insertText", text=text)
     return f'typed "{text}" into {ref}'

@@ -1,8 +1,10 @@
-"""Display helpers for the audience, not tools Claude can call: the red box around a target, and the --step preview."""
+"""Display helpers for the audience, not tools Claude can call: the --step preview of what Claude asked for."""
 
 import json
 
 from browser import cdp
+
+shown = False  # whether a --step preview is on the page
 
 
 # 1. highlight: dim the page and draw a pulsing red box with a label around the element, so everyone sees the target.
@@ -47,6 +49,10 @@ def highlight(node_id, label):
 
 
 def remove_highlight():
+    global shown
+    if not shown:  # without --step there is nothing to remove
+        return
+    shown = False
     try:
         cdp("Runtime.evaluate", expression='document.getElementById("claude-target")?.remove()')
     except RuntimeError:  # a page that is still loading has no box to remove
@@ -55,6 +61,8 @@ def remove_highlight():
 
 # 2. preview: with --step, show what Claude asked for and leave it on screen until you press Enter
 def preview(name, args, refs):
+    global shown
+    shown = True
     labels = {"snapshot": "Claude wants to take a snapshot", "click": "Claude wants to click",
               "type": f'Claude wants to type "{args.get("text", "")}"'}
     node_id = refs.get(args.get("ref"))

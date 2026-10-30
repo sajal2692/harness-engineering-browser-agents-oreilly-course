@@ -56,15 +56,16 @@ def what_changed(url_before):
 # 4. run_tool: check the command, run it, and return marked page content or what the action changed
 def run_tool(name, tool_input):
     args = tool_input.get("args", [])
-    remove_preview()  # take down the --step preview from utils.py, if there is one
     refusal = check(args)
     if refusal:
+        remove_preview()  # take down the --step preview from utils.py, if there is one
         print(tagged("blocked", refusal))
         return refusal
     if args[0] in ("click", "fill"):  # save the page first, so the harness can say what the action changed
         before = agent_browser("snapshot")
         BEFORE.write_text(before.get("data", {}).get("snapshot", ""))
         url_before = before.get("data", {}).get("origin", "unknown")
+    remove_preview()  # the preview stays up until the command itself runs
     reply = agent_browser(*(["snapshot", "-i"] if args[0] == "snapshot" else args))
     if not reply.get("success"):
         error = reply.get("error", "")

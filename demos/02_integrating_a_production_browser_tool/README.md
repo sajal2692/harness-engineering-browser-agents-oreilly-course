@@ -38,7 +38,7 @@ time it runs.
 | `policy.json` | The only actions agent-browser will carry out; it refuses everything else |
 | `tools.py` | The `browser` tool Claude can call, and the harness checks around it |
 | `agent.py` | The agent loop, the same file as in Demo 1 |
-| `utils.py` | The red box that shows the audience what Claude is acting on. Not a tool |
+| `utils.py` | With `--step`, the red box that shows the audience what Claude is acting on. Not a tool |
 | `output.py` | The colored `[tag]` on every line, also written to a run record in `runs/` |
 | `skill/SKILL.md` | The skill, adapted from agent-browser's own (Apache-2.0) |
 

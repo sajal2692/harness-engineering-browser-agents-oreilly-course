@@ -69,8 +69,8 @@ check("the snapshot is IKEA Canada's home page", "page https://www.ikea.com/ca/e
 check("the snapshot reports how much smaller it is than Chrome's tree", "[snapshot] Chrome sent" in home)
 
 clicked = call("click", settle=8.0, ref=ref(home, 'link "Desks & desk chairs"'))
-check("click highlights the element, then sends three mouse events",
-      "Runtime.callFunctionOn" in clicked and clicked.count("Input.dispatchMouseEvent") == 3)
+check("click scrolls the element into view, then sends three mouse events",
+      "DOM.scrollIntoViewIfNeeded" in clicked and clicked.count("Input.dispatchMouseEvent") == 3)
 listing = snapshot_when_loaded()
 check("the click opened the desks section, with product names and prices",
       "page https://www.ikea.com/ca/en/cat/" in listing and "Desk," in listing and "Price $" in listing)
@@ -84,8 +84,8 @@ page = snapshot_when_loaded()
 check("the product click opened a product page", "page https://www.ikea.com/ca/en/p/" in page and "Price $" in page)
 check("the harness refuses a ref from an earlier snapshot", "is not in the latest snapshot" in call("click", ref=product))
 typed = call("type", settle=1.0, ref=ref(page, 'combobox "Search'), text="desk")
-check("type highlights the field, then sends focus, select, and insertText",
-      all(method in typed for method in ("Runtime.callFunctionOn", "DOM.focus", "Input.insertText")))
+check("type sends focus, select, and insertText",
+      all(method in typed for method in ("DOM.focus", "document.activeElement.select()", "Input.insertText")))
 
 print("All checks passed" if not failures else f"{len(failures)} checks failed: {failures}")
 sys.exit(1 if failures else 0)  # Chrome closes and its profile is deleted on exit

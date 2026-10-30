@@ -27,7 +27,7 @@ Do the repository setup in the top-level README first. Everything below runs fro
 | `browser.py` | Starts Chrome for Testing and sends it CDP commands |
 | `tools.py` | The three tools Claude can call, and `TOOLS`, the definitions Claude sees |
 | `agent.py` | The agent loop |
-| `utils.py` | The red box that shows the audience what Claude is acting on. Not a tool |
+| `utils.py` | With `--step`, the red box that shows the audience what Claude is acting on. Not a tool |
 | `output.py` | The colored `[tag]` at the start of every printed line |
 
 ## Running it

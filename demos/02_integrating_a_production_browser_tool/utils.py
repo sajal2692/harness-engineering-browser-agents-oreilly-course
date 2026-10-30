@@ -5,6 +5,8 @@ import json
 
 from browser import agent_browser
 
+shown = False  # whether a --step preview is on the page
+
 
 # 1. preview: with --step, dim the page and show what Claude asked for until you press Enter: a pulsing red
 #    box around the element for click and fill, or the label alone otherwise. run_tool removes it.
@@ -38,6 +40,8 @@ MARKER = """(([r, label]) => {
 
 
 def preview(name, tool_input, refs):
+    global shown
+    shown = True
     args = tool_input.get("args", [])
     labels = {"open": f"Claude wants to open {args[1] if len(args) > 1 else 'a page'}",
               "snapshot": "Claude wants to take a snapshot", "read": "Claude wants to read the page text",
@@ -54,4 +58,8 @@ def preview(name, tool_input, refs):
 
 # 2. remove_preview: take the label off the page before the command runs
 def remove_preview():
+    global shown
+    if not shown:  # without --step there is nothing to remove
+        return
+    shown = False
     agent_browser("eval", 'document.getElementById("claude-target")?.remove()')
