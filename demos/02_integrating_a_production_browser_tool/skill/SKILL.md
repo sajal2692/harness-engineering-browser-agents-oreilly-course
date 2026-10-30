@@ -11,6 +11,18 @@ to the commands this task needs.
 Call the `browser` tool with one agent-browser command as a list of strings. The harness adds the
 session and output flags, so never pass flags yourself.
 
+## Commands
+
+| Command | What it does |
+|---|---|
+| `["open", "<url>"]` | Load an address |
+| `["snapshot"]` | List the elements you can act on, with refs |
+| `["read"]` | Return the page's text, including prices and sizes |
+| `["click", "@e3"]` | Click an element by its ref |
+| `["fill", "@e1", "text"]` | Clear a field and type into it |
+
+These are the only commands this harness allows. The sections below explain each one.
+
 ## Opening a page
 
 `["open", "https://www.ikea.com/ca/en/"]` loads an address. Open only the addresses the task gives
