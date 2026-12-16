@@ -1,15 +1,22 @@
-"""Printing: every line starts with a tag for the part of the loop it comes from. Colors show in a terminal.
-
-Every line also goes into a run record in runs/.
-"""
+"""Tagged terminal logging and run records in runs/."""
 
 import os
 import sys
 import time
 from pathlib import Path
 
-COLORS = {"browser": "90", "session": "35", "thinking": "36", "claude": "1;36", "result": "37", "blocked": "1;31", "refused": "1;31",
-          "verify": "32", "diff": "33", "refs": "36", "step": "1;35", "stopped": "33"}
+COLORS = {
+    "browser": "90",
+    "cloud": "1;35",
+    "thinking": "36",
+    "claude": "1;36",
+    "result": "37",
+    "blocked": "1;31",
+    "handoff": "1;33",
+    "recheck": "1;32",
+    "step": "1;35",
+    "stopped": "33",
+}
 RUN_RECORD = Path(__file__).parent / "runs" / f"{time.strftime('%Y-%m-%d_%H%M%S')}.log"
 
 
@@ -20,5 +27,5 @@ def tagged(tag, text):
     with RUN_RECORD.open("a") as record:
         record.write(f"{time.strftime('%H:%M:%S')} {label}{body}\n")
     if sys.stdout.isatty() and "NO_COLOR" not in os.environ:
-        label = f"\033[{COLORS[tag]}m{label}\033[0m"
+        label = f"\033[{COLORS.get(tag, '37')}m{label}\033[0m"
     return label + body
