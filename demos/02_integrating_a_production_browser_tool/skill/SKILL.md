@@ -24,6 +24,6 @@ Call the `browser` tool with one `browse` command as a list of strings (no CLI f
 
 ## Human Handoff
 
-- **Login (`kind: "login"`):** Never enter usernames or passwords yourself. When you see a login page, call `request_human_handoff` with `kind: "login"`.
-- **Final Checkout (`kind: "checkout"`):** You may click Checkout, fill in the shipping details, and click Continue to reach the Checkout Overview page, but NEVER click Finish yourself. On the Checkout Overview page, call `request_human_handoff` with `kind: "checkout"` so the human can review the total and click Finish.
-- The harness automatically detects when the human finishes in the browser and returns a fresh snapshot.
+- **Sign-in, 2FA, or CAPTCHA:** Never enter usernames, passwords, or verification codes yourself. When you see a login page, login modal, 2FA prompt, or CAPTCHA, call `request_human_handoff` with a short reason.
+- **Final Checkout:** You may click Checkout, fill in the shipping details, and click Continue to reach the Checkout Overview page, but NEVER click Finish yourself. On the Checkout Overview page, call `request_human_handoff` so the human can review the total and click Finish.
+- The harness waits for a settled page or modal change and returns a fresh snapshot. Inspect that snapshot to decide whether to continue the task or request another handoff (for example if a multi-step sign-in moves to a password or 2FA screen).

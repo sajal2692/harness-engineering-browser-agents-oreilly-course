@@ -5,7 +5,7 @@ Uses the exact same Claude agent loop (`agent.py`) from Demo 1, backed by Browse
 - **Cloud browser sessions & Live View** (`browse open --remote`)
 - **Native visible cursor overlay** (`browse cursor`)
 - **Skill-guided Human Handoffs** (`skill/SKILL.md` + `request_human_handoff`) for login and final checkout approval
-- **Automatic browser-signal resumption** (polls `browse get url` for `/inventory.html` and `/checkout-complete.html`, then rechecks and takes a fresh snapshot with zero Enter key needed)
+- **Site-agnostic browser-signal resumption** (watches for a settled structural snapshot or URL change while ignoring input typing, then returns a fresh snapshot so Claude decides the next step with zero Enter key needed)
 - **Session Replay** printed on exit
 
 ## Setup
